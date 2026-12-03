@@ -212,6 +212,9 @@ def run_backup(classification_override: str | None = None) -> Path | None:
     db_live = AppConfig.load().path("database")
     staging = PROJECT_ROOT / "project_state" / f"backup_staging_{env}"
     snapshot = _vacuum_snapshot(db_live, staging, stamp) if db_live.exists() else None
+    # Env-Overlay liefert auch alle Daten-Verzeichnisse (kein hartkodiertes
+    # data_dir mehr - Rollen-Tausch: test=MEINE App, dev, prod)
+    _data_dir = db_live.parent
 
     # 2) Sammel-ZIP: DB-Backup + alles Wichtige
     final_path = target / f"swu_backup_{stamp}.zip"
@@ -230,18 +233,18 @@ def run_backup(classification_override: str | None = None) -> Path | None:
             if p.is_file():
                 zf.write(p, f"config/{p.name}")
         # Modelle (alle Versionen)
-        models_dir = data_dir / "models"
+        models_dir = _data_dir / "models"
         if models_dir.exists():
             for p in models_dir.rglob("*"):
                 if p.is_file() and p.suffix in (".pt", ".json", ".index"):
                     zf.write(p, f"models/{p.relative_to(models_dir)}")
         # Trainingsfotos (unersetzlich!)
-        scans_dir = data_dir / "scans" / "confirmed"
+        scans_dir = _data_dir / "scans" / "confirmed"
         if scans_dir.exists():
             for p in scans_dir.glob("*.jpg"):
                 zf.write(p, f"scans/{p.name}")
         # Dataset-Metadaten
-        dataset_dir = data_dir / "dataset"
+        dataset_dir = _data_dir / "dataset"
         if dataset_dir.exists():
             for p in dataset_dir.rglob("*.json"):
                 zf.write(p, f"dataset/{p.relative_to(dataset_dir)}")

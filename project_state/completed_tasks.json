@@ -752,5 +752,32 @@
       "new": 0,
       "updated": 51
     }
+  },
+  {
+    "id": "sync_sets_20261203_202523",
+    "name": "Sync sets from provider",
+    "state": "COMPLETED",
+    "created": "2026-12-03T20:25:23",
+    "started": "2026-12-03T20:25:23",
+    "completed": "2026-12-03T20:25:24",
+    "meta": {},
+    "result": {
+      "new": 0,
+      "updated": 51
+    }
+  },
+  {
+    "id": "import_set_IC27_20261203_202553",
+    "name": "Import set IC27",
+    "state": "COMPLETED",
+    "created": "2026-12-03T20:25:53",
+    "started": "2026-12-03T20:25:53",
+    "completed": "2026-12-03T20:37:15",
+    "meta": {},
+    "result": {
+      "cards": 568,
+      "images": 568,
+      "image_failures": 0
+    }
   }
 ]
