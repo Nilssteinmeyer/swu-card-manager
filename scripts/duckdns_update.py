@@ -11,12 +11,16 @@ import logging
 import os
 import sys
 import urllib.request
+from pathlib import Path
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("swu_manager.duckdns")
 
 DOMAIN = "swu-cardscanner"
-TOKEN_FILE = "config/duckdns_token"
+# Absoluter Pfad (Task Scheduler startet mit cwd=C:\WINDOWS\system32 - relatives
+# config/duckdns_token wuerde dort nicht gefunden, Task scheiterte wochenlang mit Exit 2)
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+TOKEN_FILE = PROJECT_ROOT / "config" / "duckdns_token"
 
 
 def get_token() -> str | None:
