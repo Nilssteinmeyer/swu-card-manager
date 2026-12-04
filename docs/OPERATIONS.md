@@ -122,3 +122,17 @@ Prüft ZIP-Manifest (env-Konsistenz), verifiziert den Snapshot, setzt das Superv
 | `config/.stop_test` / `.stop_prod` / `maintenance_on` | Supervisor-Stop / Wartungsmodus (Datei-Flags) |
 | `../swu_prod` | Prod-Code (Git-Worktree, auf Release-Tag gepinnt) |
 | `config/.last_deploy` | zuletzt deployter Tag |
+
+## Monitoring (seit 04.12.2026)
+
+Eigenes Tool: `../swu-monitor/` (separates lokales Repo, 100 % PowerShell-Bordmittel,
+keine Module/Installationen). 14 Checks (Dienste, Ports, Health+Zertifikat, NSSM-Crashloop,
+Tasks, Backups, Disk/CPU/RAM, GPU, Logs, DB-WAL, Supervisor, DNS-Drift, PEM-Zertifikat).
+
+- Übersicht: `..\swu-monitor\SwuMonitor.ps1 -Dashboard` (q=Ende, r=Refresh)
+- Headless (Task Scheduler): `SwuMonitor.ps1 -Cycle` → Exit 0=OK/1=WARN/2=KRITISCH
+- Selbsttest: `SwuMonitor.ps1 -SelfTest`
+- Historie: `swu-monitor/data/metrics-YYYYMM.csv` (90 d), `alerts.jsonl` (90 d)
+
+Bekannte Anzeige-Zustände: USB-Stick D: fehlt → WARN (bewusst abgezogen);
+caddy_err.log ACME-Fehler → FAIL, solange Fritzbox-Port 80 geschlossen ist (Go-Live-Blocker).
