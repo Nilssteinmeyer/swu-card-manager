@@ -73,14 +73,10 @@ INSTANCES = [
         "cwd": str(_prod_home),
         "stop_flag": PROJECT / "config" / ".stop_prod",
     },
-    {
-        "name": "SWU-App-Dev",
-        "env": "dev",
-        "host": "127.0.0.1",
-        "port": 8766,
-        "cwd": str(PROJECT),
-        "stop_flag": PROJECT / "config" / ".stop_dev",
-    },
+    # SWU-App-Dev (8766) entfernt: Dev-Dienst existiert nicht (nur via
+    # setup_services-Neuinstallation als NSSM-Dienst anlegbar); der
+    # Monitor-Modus logte dauerhaft DOWN-Warnungen fuer ihn. NSSM
+    # uebernimmt Neustarts - der Supervisor muss Dev nicht ueberwachen.
 ]
 
 
