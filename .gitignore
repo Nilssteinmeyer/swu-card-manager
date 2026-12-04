@@ -44,3 +44,7 @@ config/.last_deploy
 config/.stop_*
 config/duckdns_token
 data_dev/
+
+# AI-Agent-Kontext (rein lokal fuer Entwicklung/Mistral Vibe - NICHT ins Repo)
+AGENTS.md
+docs/AI_CONTEXT/
