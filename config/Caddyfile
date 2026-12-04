@@ -23,7 +23,43 @@ swu-cardscanner.duckdns.org {
 
 	# Statische Dateien direkt ausliefern (Caddy ist schneller als Flask)
 	# und den Rest an die Flask-App proxyen
-	reverse_proxy 127.0.0.1:8443
+	reverse_proxy https://127.0.0.1:8443 {
+		transport http {
+			tls_insecure_skip_verify
+		}
+	}
+
+	log {
+		output file C:/Users/LLM/Desktop/TCG-Cardscannprojekt/swu_card_manager/logs/caddy_access.log {
+			roll_size 10mb
+			roll_keep 5
+		}
+	}
+}
+
+# --- TEMPORAER: LAN-Zugriff auf PROD vom iPhone (bis Fritzbox-Ports frei) ---
+# Ermöglicht https://192.168.178.74 im Heimnetz ohne Router-Freigabe.
+# NACH Go-Live wieder entfernen (Domain geht dann via Fritzbox-NAT-Loopback).
+https://192.168.178.74 {
+	tls internal
+	encode gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(self)"
+	}
+
+	request_body {
+		max_size 15MB
+	}
+
+	reverse_proxy https://127.0.0.1:8443 {
+		transport http {
+			tls_insecure_skip_verify
+		}
+	}
 
 	log {
 		output file C:/Users/LLM/Desktop/TCG-Cardscannprojekt/swu_card_manager/logs/caddy_access.log {
